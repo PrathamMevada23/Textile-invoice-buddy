@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: textile-invoice-buddy
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 18.18.0
