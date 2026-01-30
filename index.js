@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { existsSync } from 'fs';
 import clientsRouter from './backend/routes/clients.js';
 import productsRouter from './backend/routes/products.js';
 import servicesRouter from './backend/routes/services.js';
@@ -49,14 +50,33 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Textile Invoice Buddy API is running' });
 });
 
-// Serve static files from the dist directory (for production)
-app.use(express.static(path.join(__dirname, 'dist')));
-
-// Handle client-side routing - send all requests to index.html
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+// Root endpoint - API info
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Textile Invoice Buddy API',
+    version: '1.0.0',
+    endpoints: {
+      health: '/api/health',
+      clients: '/api/clients',
+      products: '/api/products',
+      services: '/api/services',
+      invoices: '/api/invoices'
+    }
+  });
 });
+
+// Serve static files from the dist directory (only if it exists - for local testing)
+const distPath = path.join(__dirname, 'dist');
+if (existsSync(distPath)) {
+  app.use(express.static(distPath));
+  
+  // Handle client-side routing - send all requests to index.html
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
+  console.log(`API available at http://localhost:${PORT}/api`);
 });
