@@ -2,7 +2,7 @@
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+**URL**: https://prathammevada23.github.io/Textile-invoice-buddy
 
 ## How can I edit this code?
 
